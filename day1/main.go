@@ -78,5 +78,22 @@ func main() {
 	input := readInput(path)
 
 	ordered := orderByMostCommon(input)
-	fmt.Printf("%d\n", ordered)
+
+	//Part 1
+	result := 1
+
+	for i := 0; i < 3; i++ {
+		result *= ordered[i]
+	}
+
+	fmt.Printf("Part 1 Result: %d\n", result)
+
+	//Part 2
+	result = 1
+	for i := len(ordered) - 1; i > (len(ordered) - 4); i-- {
+		result *= ordered[i]
+	}
+
+	fmt.Printf("Part 2 Result: %d\n", result)
+
 }
